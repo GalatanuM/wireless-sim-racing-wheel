@@ -1,0 +1,44 @@
+# Copyright 2023 Google LLC
+# Copyright (c) 2026 Galatanu Marco-Ionut
+#
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Wireless Sim-Racing Wheel"
+
+config SAMPLE_BT_USE_AUTHENTICATION
+	bool "Enable passkey authentication"
+	default y
+	help
+	  Enable the passkey authentication callback and register the GATT
+	  read and write attributes as authentication required.
+
+config RTOS_MONITOR
+	bool "Enable RTOS monitor on display"
+	default n
+	select INIT_STACKS
+	select SYS_HEAP_RUNTIME_STATS
+	select THREAD_STACK_INFO
+	help
+	  Enable the display-based RTOS monitor. The monitor tracks thread
+	  stack high-water marks, a small monitored heap, monitor wake-up
+	  latency, and soft deadline misses reported by application tasks.
+
+config RTOS_MONITOR_PERIOD_MS
+	int "RTOS monitor update period in milliseconds"
+	default 1000
+	depends on RTOS_MONITOR
+
+config RTOS_MONITOR_HEAP_SIZE
+	int "RTOS monitor synthetic heap size"
+	default 512
+	depends on RTOS_MONITOR
+
+config RTOS_DEMO
+	bool "Enable synthetic RTOS concept demos"
+	default n
+	depends on RTOS_MONITOR
+	help
+	  Enable isolated demonstration tasks for synchronization,
+	  interleaving, priority inversion, and deadlock detection.
+
+source "Kconfig.zephyr"
